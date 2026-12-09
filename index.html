@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVH 2027 ABP - Jan to Dec</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#eef1f3}
+.topbar{background:#111;color:#fff;padding:10px 15px;display:flex;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:6px}
+.selectors{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#fff;border-bottom:1px solid #ddd;align-items:center}
+select{padding:8px;border:1px solid #ccc;border-radius:6px;font-size:13px}
+input[type=number]{padding:6px;border:1px solid #ccc;border-radius:6px;font-size:12px;width:100%}
+.badge{background:#f1f1f1;padding:4px 10px;border-radius:20px;font-size:12px}
+.savebtn{background:#111;color:#fff;border:none;padding:9px 14px;border-radius:6px;cursor:pointer;font-weight:bold}
+.main{padding:12px;max-width:1400px;margin:auto}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.08);margin-bottom:12px}
+.head{padding:14px 16px;border-bottom:1px solid #eee}.head h2{margin:0;font-size:18px}.head p{margin:4px 0 0;color:#666;font-size:12px}
+.syncbox{background:#fff3cd;border:2px solid #ffc107;border-radius:10px;padding:12px;margin:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.switch{font-size:14px;font-weight:bold;background:#111;color:#fff;border:none;padding:10px 16px;border-radius:20px;cursor:pointer}
+.drivers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px}
+.dbox{border:1px solid #ddd;border-radius:10px;padding:10px;background:#fafafa}.dbox b{font-size:13px}.dbox label{font-size:11px;font-weight:bold;display:block;margin-top:6px}.dbox small{color:#666;font-weight:normal}
+.calc{font-size:11px;background:#fff;padding:6px;border-radius:6px;margin-top:6px;border:1px dashed #ddd;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:1100px}th,td{padding:7px 5px;text-align:right;border-bottom:1px solid #eee;white-space:nowrap}th:first-child,td:first-child{text-align:left;min-width:150px;position:sticky;left:0;background:#fff}th{background:#f8f9fa}.blue{color:#1a56db;font-weight:bold}.tag{font-size:9px;background:#e8efff;color:#1a56db;padding:2px 4px;border-radius:4px}.ftag{font-size:9px;background:#eee;color:#666;padding:2px 4px;border-radius:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eee;font-size:13px}.total{font-weight:bold;font-size:15px}.green{color:#2a7a5b}.red{color:#d32f2f}
+.btn{width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:8px}.save{background:#2a7a5b;color:#fff}.clear{background:#eee}.dark{background:#111;color:#fff}
+.pass{background:#1a9e4b;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;margin:12px;border-radius:8px}
+.bar{flex:1;text-align:center;color:#fff;font-weight:bold;font-size:11px;border-radius:6px 6px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.month-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px}.mtab{padding:8px 12px;border-radius:20px;border:1px solid #ddd;background:#f1f1f1;cursor:pointer;font-weight:bold;font-size:12px}.mtab.active{background:#111;color:#fff}
+@media(max-width:900px){.drivers{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><div><b>AVH 2027 ABP</b> · Jan - Dec 2027 · User Manual & Workflow Guide</div><div>Global Officium · Corporate FP&A</div></div>
+<div class="selectors">
+<select><option>AVH - Apo View Hotel</option><option>E08 - Eurotel</option><option>Sogo</option></select>
+<select><option>Proposed Budget 2027 (BudNY)</option></select><span style="font-size:12px;color:#888">vs</span><select><option>2026 Fcst (ForTY)</option></select>
+<select><option>Role: FP&A Analyst</option></select>
+<span class="badge">Draft ● Autosaved <span id="clock"></span></span>
+<button class="savebtn" onclick="saveEntry()">💾 Save revision</button>
+<button class="savebtn" style="background:#2a7a5b" onclick="fillRight()">⏩ Fill Right Jan → Feb-Dec</button>
+</div>
+<div class="main">
+
+<div class="card"><div class="head"><h2>📊 Revenue History - From Manual Formulas (Page 30)</h2><p>2025 ActLY (2 yrs ago) • 2026 ForTY (Last yr) • 2027 BudNY (Target = Sum Jan-Dec below, hindi na Q1×4)</p></div><div style="padding:12px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+<div style="background:#f5f5f5;padding:12px;border-radius:8px"><b>2025 - ActLY</b><br><span style="font-size:11px;color:#666">Type drivers galing sa workbook</span>
+<label style="font-size:12px;font-weight:bold">TOR Annual<input type="number" id="h25-tor" value="46500"></label>
+<label style="font-size:12px;font-weight:bold">ARPS ₱<input type="number" id="h25-arps" v
